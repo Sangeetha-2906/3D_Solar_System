@@ -1,0 +1,144 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<title>Solar System - Circular Orbits</title> 
+<style> 
+body { 
+margin: 0; 
+background: black; 
+overflow: hidden; 
+} 
+.solar-system { 
+position: relative; 
+width: 100vw; 
+height: 100vh; 
+} 
+.sun { 
+position: absolute; 
+top: 50%; 
+left: 50%; 
+width: 100px; 
+height: 100px; 
+background: radial-gradient(circle, #ffff33, #ff9900); 
+transform: translate(-50%, -50%); 
+border-radius: 50%; 
+box-shadow: 0 0 50px 20px #ffdd00; 
+z-index: 10; 
+} 
+.orbit-container { 
+position: absolute; 
+top: 50%; 
+left: 50%; 
+transform: translate(-50%, -50%); 
+transform-origin: center center; 
+} 
+.orbit { 
+border: 1px solid rgba(255, 255, 255, 0.4); 
+border-radius: 50%; 
+position: absolute; 
+top: 0; 
+left: 0; 
+} 
+.planet { 
+position: absolute; 
+top: 50%; 
+left: 50%; 
+transform-origin: left center; 
+} 
+.planet img { 
+border-radius: 50%; 
+display: block; 
+} 
+</style> 
+</head> 
+<body> 
+<div class="solar-system"> 
+<div class="sun"></div> 
+<script> 
+const planets = [ 
+{ name: 'Mercury', size: 20, orbit: 120, speed: 5, img: 
+'https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg', stopKey:
+'m', startKey: '1' }, 
+{ name: 'Venus', size: 24, orbit: 160, speed: 7, img: 
+'https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg', stopKey: 'v', 
+startKey: '2' }, 
+{ name: 'Earth', size: 26, orbit: 200, speed: 9, img: 
+'https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg', 
+stopKey: 'e', startKey: '3' }, 
+{ name: 'Mars', size: 22, orbit: 240, speed: 11, img: 
+'https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg', stopKey: 
+'r', startKey: '4' }, 
+{ name: 'Jupiter', size: 40, orbit: 290, speed: 13, img: 
+'https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg', stopKey: 'j', startKey: '5' }, 
+{ name: 'Saturn', size: 36, orbit: 340, speed: 15, img: 
+'https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg', stopKey: 
+'s', startKey: '6' }, 
+{ name: 'Uranus', size: 30, orbit: 390, speed: 17, img: 
+'https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg', stopKey: 'u', startKey: '7' 
+}, 
+{ name: 'Neptune', size: 30, orbit: 440, speed: 19, img: 
+'https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg', stopKey: 'n', 
+startKey: '8' } 
+]; 
+const solarSystem = document.querySelector('.solar-system'); 
+planets.forEach((planet, index) => { 
+// Container that will rotate the orbit + planet 
+const container = document.createElement('div'); 
+container.classList.add('orbit-container'); 
+container.id = container-${index}; 
+container.style.width = ${planet.orbit}px; 
+container.style.height = ${planet.orbit}px; 
+container.style.animation = revolve-${index} ${planet.speed}s linear infinite;
+// Orbit circle 
+const orbit = document.createElement('div'); 
+orbit.classList.add('orbit'); 
+orbit.style.width = ${planet.orbit}px; 
+orbit.style.height = ${planet.orbit}px; 
+// Planet 
+const planetDiv = document.createElement('div'); 
+planetDiv.classList.add('planet'); 
+const img = document.createElement('img'); 
+img.src = planet.img; 
+img.alt = planet.name; 
+img.style.width = ${planet.size}px; 
+img.style.height = ${planet.size}px; 
+img.style.transform = translateX(${planet.orbit / 2}px); 
+// Build structure 
+planetDiv.appendChild(img); 
+container.appendChild(orbit); 
+container.appendChild(planetDiv); 
+solarSystem.appendChild(container); 
+// Add animation keyframes 
+const styleSheet = document.styleSheets[0]; 
+const keyframes = ` 
+@keyframes revolve-${index} { 
+from { transform: translate(-50%, -50%) rotate(0deg); } 
+to { transform: translate(-50%, -50%) rotate(360deg); } 
+} 
+styleSheet.insertRule(keyframes, styleSheet.cssRules.length); 
+}); 
+// Function to stop rotation based on unique key 
+function stopRotationByKey(key) { 
+const planetIndex = planets.findIndex(planet => planet.stopKey === key); 
+if (planetIndex !== -1) { 
+const container = document.getElementById(container-${planetIndex}); 
+container.style.animationPlayState = 'paused'; 
+} 
+} 
+// Function to start rotation based on unique start key (1 to 8) 
+function startRotationByKey(key) { 
+const planetIndex = planets.findIndex(planet => planet.startKey === key); 
+if (planetIndex !== -1) { 
+const container = document.getElementById(container-${planetIndex}); 
+container.style.animationPlayState = 'running'; // Resumes the animation 
+} 
+} 
+} else { 
+stopRotationByKey(event.key); // Stop the planet's rotation based on stopKey 
+} 
+}); 
+</script> 
+</div> 
+</body> 
+</html>
